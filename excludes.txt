@@ -1,0 +1,12 @@
+# /etc/restic/excludes.txt — one pattern per line (restic --exclude-file syntax)
+*.tmp
+*.swp
+**/cache/**
+**/Cache/**
+**/.cache/**
+**/tmp/**
+**/logs/*.log.*
+# Raw database files are covered by the dumps; uncomment to skip them and save space:
+# /var/lib/docker/volumes/*postgres*/_data
+# /var/lib/docker/volumes/*mysql*/_data
+# /var/lib/docker/volumes/*mariadb*/_data

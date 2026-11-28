@@ -1,0 +1,13 @@
+[Unit]
+Description=Restic backup of Docker data to Dropbox
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/docker-backup.sh
+Nice=10
+IOSchedulingClass=idle
+# Restic keeps a local cache here (speeds up runs a lot)
+Environment=RESTIC_CACHE_DIR=/var/cache/restic
+TimeoutStartSec=12h
